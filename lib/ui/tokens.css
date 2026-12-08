@@ -1,0 +1,67 @@
+/* Styles communs (couleurs et composants) issus des maquettes validées. */
+:root {
+  --fond: #0e1014; /* fond de page */
+  --surface: #171a21; /* cartes et champs */
+  --surface-active: #1b2a2b; /* élément sélectionné */
+  --bordure: #262b36;
+  --texte: #edeff4;
+  --texte-doux: #9aa3b2; /* texte secondaire (contraste AA sur le fond) */
+  --accent: #5eead4; /* turquoise */
+  --accent-texte: #04201c; /* texte posé sur l'accent */
+  --danger: #ff8a94;
+  --danger-fond: #2a1519;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); }
+button, select, input { font-family: inherit; }
+h1, h2, p { margin: 0; }
+
+/* Colonne principale d'un écran (popup ou panneau) */
+.ecran { display: flex; flex-direction: column; gap: 20px; padding: 20px; min-height: 100vh; }
+.entete { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.marque { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.logo { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; }
+
+/* Petit titre en capitales au-dessus d'un champ */
+.etiquette { font-size: 12px; font-weight: 600; color: var(--texte-doux); letter-spacing: 0.06em; text-transform: uppercase; }
+.aide { font-size: 12px; line-height: 1.4; color: var(--texte-doux); }
+.groupe { display: flex; flex-direction: column; gap: 8px; }
+.pousse-bas { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+
+/* Choix segmenté (2 ou 3 boutons côte à côte) */
+.segments { display: grid; gap: 8px; }
+.segments.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.segments.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg { height: 44px; border-radius: 10px; border: 1px solid var(--bordure); background: var(--surface); color: var(--texte-doux); font-size: 14px; font-weight: 500; cursor: pointer; }
+.seg[aria-pressed='true'] { border: 1.5px solid var(--accent); background: var(--surface-active); color: var(--texte); font-weight: 600; }
+.champ { height: 44px; border-radius: 10px; border: 1px solid var(--bordure); background: var(--surface); color: var(--texte); font-size: 14px; padding: 0 12px; }
+
+/* Boutons */
+.btn { height: 48px; border-radius: 12px; border: 1px solid var(--bordure); background: var(--surface); color: var(--texte); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn.principal { height: 52px; border: 0; background: var(--accent); color: var(--accent-texte); font-size: 15px; font-weight: 700; }
+.btn.contour { border-color: var(--accent); background: var(--surface-active); }
+.btn.danger { border: 0; background: var(--danger); color: #2a0a0e; font-weight: 700; }
+.btn.texte-danger { color: var(--danger); }
+.btn:disabled { background: var(--bordure); color: var(--texte-doux); cursor: not-allowed; border-color: var(--bordure); }
+.btn.discret { height: 44px; border: 0; background: transparent; color: var(--texte-doux); font-size: 13px; font-weight: 500; }
+.btn:focus-visible, .seg:focus-visible, .champ:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.deux-boutons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+/* Pastille d'état */
+.pastille { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 12px; font-weight: 600; background: var(--danger-fond); color: var(--danger); }
+.pastille.pause { background: var(--surface); color: var(--texte-doux); }
+.pastille .point { width: 8px; height: 8px; border-radius: 4px; background: currentColor; }
+
+/* Cartes et barre de progression */
+.carte { border-radius: 12px; border: 1px solid var(--bordure); background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.stat { border-radius: 10px; border: 1px solid var(--bordure); background: var(--surface); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.stat span { font-size: 12px; color: var(--texte-doux); }
+.stat b { font-size: 18px; }
+.barre { height: 8px; border-radius: 4px; background: var(--bordure); overflow: hidden; }
+.barre > div { height: 100%; background: var(--accent); transition: width 0.25s; }
+.erreur { border-radius: 10px; background: var(--danger-fond); color: var(--danger); padding: 12px; font-size: 13px; line-height: 1.4; }
+.case { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; color: var(--texte-doux); cursor: pointer; }
+.case input { width: 16px; height: 16px; accent-color: var(--accent); }

@@ -1,0 +1,22 @@
+/* Panneau latéral : en-tête fixe, liste qui défile, pied fixe. */
+.panneau { display: flex; flex-direction: column; height: 100vh; }
+.panneau header { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; min-height: 64px; border-bottom: 1px solid var(--bordure); }
+.panneau .barre-info { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 4px 20px; border-bottom: 1px solid var(--bordure); font-size: 13px; color: var(--texte-doux); }
+.panneau .liste { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+.panneau .ligne { display: flex; gap: 12px; }
+.panneau .temps { width: 48px; flex: none; padding-top: 3px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.panneau .ligne p { font-size: 14px; line-height: 1.55; color: #c9cfdb; }
+.panneau .ligne.dernier p { font-size: 15px; font-weight: 500; color: #fff; }
+.panneau .vide { margin: auto; text-align: center; max-width: 260px; color: var(--texte-doux); font-size: 14px; line-height: 1.5; }
+.panneau footer { padding: 16px 20px; border-top: 1px solid var(--bordure); background: #12151c; display: flex; flex-direction: column; gap: 10px; }
+/* Boutons Pause / Arrêter sous l'en-tête, pendant une session. */
+.panneau .controles { padding: 10px 20px; border-bottom: 1px solid var(--bordure); }
+/* Réglages des sous-titres (repliables). */
+.panneau .reglages-st { border: 1px solid var(--bordure); border-radius: 12px; background: var(--surface); }
+.panneau .reglages-st summary { min-height: 44px; display: flex; align-items: center; padding: 0 14px; cursor: pointer; font-size: 13px; color: var(--texte-doux); }
+.panneau .reglages-st summary b { color: var(--texte); margin-left: 4px; }
+.panneau .reglages-st summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+.panneau .reglages-st .groupe { padding: 4px 14px 14px; }
+.panneau .curseur { width: 100%; accent-color: var(--accent); min-height: 32px; }
+/* Petits écrans : le pied défile au lieu d'écraser la liste du texte. */
+.panneau footer { max-height: 65vh; overflow-y: auto; }
